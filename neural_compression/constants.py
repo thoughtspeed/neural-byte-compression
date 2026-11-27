@@ -1,0 +1,15 @@
+import math
+import struct
+
+VOCAB_SIZE = 256
+RANGE_TOTAL = 1 << 16
+P_MIN = 1e-6
+LN_2 = math.log(2.0)
+ARCHIVE_MAGIC = b"NBGRU001"
+ARCHIVE_HEADER = struct.Struct(">8sII32s")
+
+CODE_BITS = 32
+CODE_TOP = (1 << CODE_BITS) - 1
+HALF = 1 << (CODE_BITS - 1)
+QUARTER = HALF >> 1
+THREE_QUARTERS = QUARTER * 3
