@@ -28,21 +28,27 @@ The default dimensions are configurable with `--embedding-dim` (`D`, default `32
 - PyTorch
 - NumPy
 
-Install the Python dependencies in your environment if needed:
+Install the project and its dependencies from the repository root:
 
 ```powershell
-python -m pip install torch numpy
+python -m pip install .
 ```
 
 ## Run
 
-From the project root, run with default settings:
+After installation, run with default settings:
+
+```powershell
+neural-byte-compression
+```
+
+You can also run the backward-compatible script from the repository root:
 
 ```powershell
 python neural_byte_compression.py
 ```
 
-With no input path, the script looks for `src/main/resources/data/enwik8` relative to the project root and then the current working directory. If it cannot find enwik8, it uses generated XML-like sample text. By default, it processes the first **1,000,000 bytes** of the selected source.
+With no input path, the script looks for `data/enwik8` in the project root. If it cannot find enwik8, it uses generated XML-like sample text. By default, it processes the first **1,000,000 bytes** of the selected source.
 
 To process the full 100,000,000-byte enwik8 source:
 

@@ -1,0 +1,25 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "neural-byte-compression"
+version = "0.1.0"
+description = "A byte-level GRU lossless compression prototype"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+    "numpy",
+    "torch",
+]
+
+[project.scripts]
+neural-byte-compression = "neural_compression.cli:main"
+
+[tool.setuptools]
+py-modules = ["neural_byte_compression"]
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["neural_compression*"]
+exclude = ["tests*"]
